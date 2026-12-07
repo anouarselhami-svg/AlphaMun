@@ -1,7 +1,7 @@
 ﻿# Vérifications locales — 13 octobre 2026
 
 - npm test : 6 tests backend + 21 tests frontend réussis (27 au total).
-- Validation : champs obligatoires, coordonnées, âge, nombre de participations, trois comités distincts, tarifs 500/1500 MAD, confirmations, hébergement et limites de taille.
+- Validation : champs obligatoires, coordonnées, âge, nombre de participations, trois comités distincts, tarifs 550/1550 MAD, confirmations, hébergement et limites de taille.
 - Envoi : toutes les réponses des étapes précédentes et facultatives, libellés lisibles UTF-8, langues des comités, confirmations, tarif et Reply-To.
 - Erreurs : configuration absente/invalide, refus 401/429/500, conflit d’idempotence 409, réseau, timeout simulé, JSON invalide et réponse sans identifiant d’email. Aucun faux succès.
 - Répétitions : même UUID, clé Resend et contenu d’email pour les retries ; nouvel UUID quand les réponses changent ; tentatives concurrentes testées. La déduplication dépend de Resend et de sa fenêtre de 24 h.

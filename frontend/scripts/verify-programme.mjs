@@ -22,7 +22,7 @@ try {
  console.log('Checking main site');
  await navigate('http://127.0.0.1:5200/');
  const links=await evaluate(`Array.from(document.querySelectorAll('#packs a')).map(a=>({href:a.href,target:a.target,rel:a.rel}))`);
- assert.deepEqual(links.map(l=>l.href),['https://inscription.youthglobalclub.com/?pack=500','https://inscription.youthglobalclub.com/?pack=1500']);assert.ok(links.every(l=>l.target==='_blank'&&l.rel.includes('noopener')));
+ assert.deepEqual(links.map(l=>l.href),['https://inscription.youthglobalclub.com/?pack=550','https://inscription.youthglobalclub.com/?pack=1550']);assert.ok(links.every(l=>l.target==='_blank'&&l.rel.includes('noopener')));
  assert.ok(await evaluate(`Array.from(document.querySelectorAll('a')).filter(a=>a.textContent.includes('S’inscrire')||a.textContent.includes('Devenir délégué')).every(a=>a.hash==='#packs')`));
 
  console.log('Checking shared programme cards');

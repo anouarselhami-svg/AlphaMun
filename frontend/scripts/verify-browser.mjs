@@ -22,7 +22,7 @@ try {
  console.log('Checking main site');
  await navigate('http://127.0.0.1:5200/');
  const links=await evaluate(`Array.from(document.querySelectorAll('#packs a')).map(a=>({href:a.href,target:a.target,rel:a.rel}))`);
- assert.deepEqual(links.map(l=>l.href),['https://inscription.youthglobalclub.com/?pack=500','https://inscription.youthglobalclub.com/?pack=1500']);assert.ok(links.every(l=>l.target==='_blank'&&l.rel.includes('noopener')));
+ assert.deepEqual(links.map(l=>l.href),['https://inscription.youthglobalclub.com/?pack=550','https://inscription.youthglobalclub.com/?pack=1550']);assert.ok(links.every(l=>l.target==='_blank'&&l.rel.includes('noopener')));
  assert.ok(await evaluate(`Array.from(document.querySelectorAll('a')).filter(a=>a.textContent.includes('S’inscrire')||a.textContent.includes('Devenir délégué')).every(a=>a.hash==='#packs')`));
 
  console.log('Checking whole-site language switching');
@@ -55,9 +55,9 @@ try {
  assert.ok(await evaluate("document.querySelector('#contact-status').textContent.includes('enregistrée')"));
  assert.ok(await evaluate('window.__contactIds.length===2&&window.__contactIds[0]===window.__contactIds[1]'));
  console.log('Checking pack entry URLs');
- for(const pack of ['500','1500']){await navigate(`http://127.0.0.1:5201/?pack=${pack}`);assert.match(await evaluate(`document.querySelector('.selected-pack').textContent`),pack==='500'?/500 MAD/:/1 500 MAD/);assert.equal(await evaluate(`document.querySelectorAll('.registration-progress li').length`),5);await call('Page.reload');await pause();await pause();assert.match(await evaluate(`document.querySelector('.selected-pack').textContent`),pack==='500'?/500 MAD/:/1 500 MAD/);}
- await navigate('http://127.0.0.1:5201/?pack=1550');assert.ok(await evaluate(`!!document.querySelector('.selected-pack select')`));
- await navigate('http://127.0.0.1:5201/?pack=500');
+ for(const pack of ['550','1550']){await navigate(`http://127.0.0.1:5201/?pack=${pack}`);assert.match(await evaluate(`document.querySelector('.selected-pack').textContent`),pack==='550'?/550 MAD/:/1 550 MAD/);assert.equal(await evaluate(`document.querySelectorAll('.registration-progress li').length`),5);await call('Page.reload');await pause();await pause();assert.match(await evaluate(`document.querySelector('.selected-pack').textContent`),pack==='550'?/550 MAD/:/1 550 MAD/);}
+ await navigate('http://127.0.0.1:5201/?pack=500');assert.ok(await evaluate(`!!document.querySelector('.selected-pack select')`));
+ await navigate('http://127.0.0.1:5201/?pack=550');
  console.log('Checking step validations');
  await click('EN');assert.ok(await evaluate(`document.querySelector('h1').textContent.includes('Registration for Alpha MUN 8')`));assert.ok(await evaluate(`document.querySelector('.selected-pack').textContent.includes('Normal Package')`));await click('FR');
  await click('Suivant');assert.ok(await evaluate(`!!document.querySelector('#prenom-error')`));
@@ -71,7 +71,7 @@ try {
  assert.ok(await evaluate(`!!document.querySelector('[name="experience_details"]')`));
  await click('Suivant');assert.equal(await evaluate('document.activeElement.name'),'experience_details');
  await set('experience_details','No previous experience');await set('motivation','Discover my first-choice committee');await set('attentes','Learn diplomacy');await click('Suivant');
- await set('pack','1500');assert.ok(await evaluate(`document.querySelector('.selected-pack').textContent.includes('1 500 MAD')`));await set('logistique','None');await set('hebergement','oui');await set('restrictions_alimentaires','TEST no nuts');await set('besoins_particuliers','TEST access request');await click('Suivant');
+ await set('pack','1550');assert.ok(await evaluate(`document.querySelector('.selected-pack').textContent.includes('1 550 MAD')`));await set('logistique','None');await set('hebergement','oui');await set('restrictions_alimentaires','TEST no nuts');await set('besoins_particuliers','TEST access request');await click('Suivant');
  assert.equal(await evaluate(`document.querySelectorAll('.checkbox input').length`),4);
  assert.ok(await evaluate(`Array.from(document.querySelectorAll('.checkbox input')).every(e=>!e.checked)`));
  assert.ok(await evaluate(`!document.querySelector('main').textContent.includes('Merci pour votre inscription !')`));

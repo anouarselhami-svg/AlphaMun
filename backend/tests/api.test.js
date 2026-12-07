@@ -4,7 +4,7 @@ import fs from 'node:fs/promises';
 import worker from '../src/index.js';
 import {emailPayload, sendEmail, fieldLabels} from '../src/email.js';
 import {validateSubmission, registrationFields} from '../src/validation.js';
-const data = {submission_id:'11111111-1111-4111-8111-111111111111', ...Object.fromEntries(registrationFields.map(f=>[f,'TEST'])), age:'17', email:'test@example.com', telephone:'+212600000000', contact_parent:'+212611111111', participations_mun:'0', pack:'500', comite_choix_1:'INTERPOL', comite_choix_2:'UE', comite_choix_3:'MPS', confirmation_pack:'on', consentement:'on', code_conduite:'on', exactitude:'on', hebergement:'oui', restrictions_alimentaires:'no nuts', besoins_particuliers:'none'};
+const data = {submission_id:'11111111-1111-4111-8111-111111111111', ...Object.fromEntries(registrationFields.map(f=>[f,'TEST'])), age:'17', email:'test@example.com', telephone:'+212600000000', contact_parent:'+212611111111', participations_mun:'0', pack:'550', comite_choix_1:'INTERPOL', comite_choix_2:'UE', comite_choix_3:'MPS', confirmation_pack:'on', consentement:'on', code_conduite:'on', exactitude:'on', hebergement:'oui', restrictions_alimentaires:'no nuts', besoins_particuliers:'none'};
 const env = {RESEND_API_KEY:'fake', REGISTRATION_EMAIL_FROM:'test@example.com', REGISTRATION_EMAIL_TO:'alphamun@youthglobalclub.com', ALLOWED_ORIGINS:'https://inscription.youthglobalclub.com'};
 const request = (answers=data, options={}) => new Request('http://localhost/api/inscription', {method:'POST', body:new URLSearchParams(answers), ...options});
 test('health, CORS, preflight, methods, invalid body and missing configuration', async()=>{
@@ -14,17 +14,17 @@ test('health, CORS, preflight, methods, invalid body and missing configuration',
   assert.equal(preflight.status,204); assert.equal(preflight.headers.get('Access-Control-Allow-Origin'),env.ALLOWED_ORIGINS);
   assert.equal((await worker.fetch(new Request('http://localhost/api/inscription'),env)).status,405);
   assert.equal((await worker.fetch(request(data,{headers:{'Content-Type':'application/json'}}),env)).status,415);
-  assert.equal((await worker.fetch(request({...data,pack:'550'}),env)).status,400);
+  for(const pack of ['500','1500'])assert.equal((await worker.fetch(request({...data,pack}),env)).status,400);
   assert.equal((await worker.fetch(request(data),{...env,RESEND_API_KEY:''})).status,503);
   assert.equal((await worker.fetch(request(data),{...env,REGISTRATION_EMAIL_FROM:'invalid'})).status,503);
   assert.equal((await worker.fetch(request({...data,motivation:'x'.repeat(100001)}),env)).status,413);
 });
 test('all original rules and tariffs',()=>{
-  for(const pack of ['500','1500']) assert.equal(validateSubmission('registration',{...data,pack}),null);
-  for(const change of [{age:'0'},{age:'1.5'},{participations_mun:'-1'},{telephone:'123'},{contact_parent:''},{pack:'550'},{consentement:'false'},{comite_choix_2:'INTERPOL'},{comite_choix_1:'invalid'},{email:'bad'},{hebergement:'maybe'},{restrictions_alimentaires:''},{besoins_particuliers:''},{motivation:''},{nom:'x'.repeat(10001)}]) assert.ok(validateSubmission('registration',{...data,...change}));
+  for(const pack of ['550','1550']) assert.equal(validateSubmission('registration',{...data,pack}),null);
+  for(const change of [{age:'0'},{age:'1.5'},{participations_mun:'-1'},{telephone:'123'},{contact_parent:''},{pack:'500'},{consentement:'false'},{comite_choix_2:'INTERPOL'},{comite_choix_1:'invalid'},{email:'bad'},{hebergement:'maybe'},{restrictions_alimentaires:''},{besoins_particuliers:''},{motivation:''},{nom:'x'.repeat(10001)}]) assert.ok(validateSubmission('registration',{...data,...change}));
 });
 test('complete readable email with optional answers, confirmations, prices, languages and Reply-To',()=>{
- for(const pack of ['500','1500']) {
+ for(const pack of ['550','1550']) {
   const message=emailPayload('registration',{...data,pack},env);
   for(const field of registrationFields.filter(field => !['hebergement','restrictions_alimentaires','besoins_particuliers','logistique'].includes(field))) assert.ok(message.text.includes(fieldLabels[field]+' : '),field);
   for(const field of ['prenom','nom','age','email','telephone','contact_parent','ville','etablissement','niveau','comite_choix_1','comite_choix_2','comite_choix_3','participations_mun','experience_details','motivation','attentes']) assert.ok(message.text.includes(fieldLabels[field]+' : '+data[field]),field);

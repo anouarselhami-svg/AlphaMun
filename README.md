@@ -36,7 +36,7 @@ npm run test:browser       # Edge, soumissions simulées
 npm --prefix backend run test:runtime # bundle Pages dans workerd, Resend simulé
 ```
 
-Le serveur reçoit toutes les réponses en application/x-www-form-urlencoded, contrôle leur taille et reprend les règles du formulaire. Packs : Normal 500 MAD et Premium 1 500 MAD. Il annonce le succès seulement après réception d’un ID d’email accepté par Resend : JSON ok:true, accepted:true, submissionId. Une erreur renvoie ok:false et un code, sans réponses personnelles ni secret. Le succès indique l’acceptation par Resend, pas la livraison finale, le paiement ou l’admission.
+Le serveur reçoit toutes les réponses en application/x-www-form-urlencoded, contrôle leur taille et reprend les règles du formulaire. Packs : Normal 550 MAD et Premium 1 550 MAD. Il annonce le succès seulement après réception d’un ID d’email accepté par Resend : JSON ok:true, accepted:true, submissionId. Une erreur renvoie ok:false et un code, sans réponses personnelles ni secret. Le succès indique l’acceptation par Resend, pas la livraison finale, le paiement ou l’admission.
 
 Une tentative avec les mêmes réponses conserve son UUID dans le formulaire. La clé Resend et le contenu d’email sont identiques pour les retries ; des réponses modifiées reçoivent un nouvel UUID. Resend déduplique pendant 24 heures, sans garantie de déduplication au-delà. L’identifiant reste dans l’email pour faciliter les vérifications. Les cinq étapes, placeholders, traductions FR/EN, états d’envoi et réponses après échec sont conservés.
 

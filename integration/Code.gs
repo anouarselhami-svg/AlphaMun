@@ -46,7 +46,7 @@ function validateForm_(type,p){
  if(fields.some(field=>value(field).length>10000))return 'TOO_LARGE';
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value('email')))return 'INVALID_EMAIL';
  if(type==='contact')return value('langue_site')&&!['fr','en'].includes(value('langue_site'))?'INVALID_LANGUAGE':null;
- if(!['500','1500'].includes(value('pack')))return 'INVALID_PACK';
+ if(!['550','1550'].includes(value('pack')))return 'INVALID_PACK';
  if(!['confirmation_pack','consentement','code_conduite','exactitude'].every(field=>value(field)==='on'))return 'INVALID_CONFIRMATIONS';
  const phone=text=>/^\+?[\d\s().-]+$/.test(text)&&text.replace(/\D/g,'').length>=7&&text.replace(/\D/g,'').length<=15;
  if(!/^\d+$/.test(value('age'))||!Number.isSafeInteger(Number(value('age')))||Number(value('age'))<=0||!/^\d+$/.test(value('participations_mun'))||!Number.isSafeInteger(Number(value('participations_mun')))||!phone(value('telephone'))||!phone(value('contact_parent')))return 'INVALID_FIELDS';
@@ -82,7 +82,7 @@ function registrationData_(p){
   'Langue souhaitée':registrationSafe_(value('langue_comite')||COMMITTEE_LANGUAGES[choices[0]]),
   'Langue des comités':choices.map(choice=>COMMITTEE_LANGUAGES[choice]).join(', '),
   'Motivation premier comité':registrationSafe_(value('motivation_comite')||value('motivation')),'Motivation':safe('motivation'),'Attentes':safe('attentes'),
-  'Pack DH':Number(value('pack')),'Pack choisi':value('pack')==='500'?'Normal':'Gold / Externe','Tarif MAD':Number(value('pack')),'Pack assumé':safe('confirmation_pack'),
+  'Pack DH':Number(value('pack')),'Pack choisi':value('pack')==='550'?'Normal':'Gold / Externe','Tarif MAD':Number(value('pack')),'Pack assumé':safe('confirmation_pack'),
   'Hébergement':safe('hebergement'),'Restrictions alimentaires':safe('restrictions_alimentaires'),'Besoins particuliers':safe('besoins_particuliers'),'Logistique et besoins particuliers':safe('logistique'),
   'Règlement accepté':registrationSafe_(value('reglement')||value('code_conduite')),'Code de conduite accepté':safe('code_conduite'),'Informations exactes':safe('exactitude'),'Consentement':safe('consentement')
  };

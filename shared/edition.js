@@ -6,8 +6,8 @@ export const committeeCatalogue = [
  {name:'DISEC',language:'fr'}, {name:'OMS',language:'fr'}, {name:'Conseil de Sécurité',language:'fr'}, {name:'UE',language:'fr'}, {name:'UNICEF',language:'fr'}, {name:'MPS',language:'ar'},
 ].map(committee=>({...committee,id:committee.name.toLowerCase().replace(/[^a-z]+/g,'-')}));
 export const packages = {
- '500':{amount:500,fr:'Pack Normal',en:'Normal Package'},
- '1500':{amount:1500,fr:'Pack Gold / Externe',en:'Gold / External Package'},
+ '550':{amount:550,fr:'Pack Normal',en:'Normal Package'},
+ '1550':{amount:1550,fr:'Pack Gold / Externe',en:'Gold / External Package'},
 };
 export const venues = [
  {day:1,date:'Vendredi 22 janvier 2027',name:'Université Ibn Tofail',short:'UIT',city:'Kénitra'},
