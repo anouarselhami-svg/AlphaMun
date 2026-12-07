@@ -1,7 +1,7 @@
 .committee-filters {display:flex;flex-wrap:nowrap;gap:8px;margin:24px 0 18px}
 .committee-filters button {display:flex;align-items:center;justify-content:center;gap:8px;min-width:44px;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:4px;background:var(--paper);color:var(--wine);font:inherit;cursor:pointer}
 .committee-filters button[aria-expanded="true"] {background:var(--wine);color:var(--paper);border-color:var(--wine)}
-.committee-grid {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:1fr;align-items:stretch;gap:16px;margin:0;padding:0;list-style:none}
+.committee-grid {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:start;gap:16px;margin:0;padding:0;list-style:none}
 .committee-card {min-width:0;padding:14px 12px;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--wine)}
 .committee-logo {display:flex;align-items:center;justify-content:center;flex:0 0 72px;width:72px;min-width:0;height:64px;margin:0}
 .committee-logo img {display:block;width:100%;height:100%;object-fit:contain}
