@@ -409,6 +409,19 @@ nav a:after {
   color: var(--muted);
 }
 
+.story-more-toggle {
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+  color: var(--wine);
+  font-weight: 600;
+}
+
+.story-more-toggle:hover {
+  border-color: var(--wine);
+}
+
 .tags {
   display: flex;
 }
