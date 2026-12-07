@@ -30,7 +30,7 @@ try {
    assert.ok(await evaluate("document.querySelector('#committee-grid').hidden"));
    assert.ok(await evaluate("[...document.querySelectorAll('.committee-filters button')].every(b=>b.getAttribute('aria-expanded')==='false'&&b.querySelector('svg'))"));
    assert.equal(await evaluate("new Set([...document.querySelectorAll('.committee-filters button')].map(b=>b.getBoundingClientRect().top)).size"),1);
-   for(const [index,count] of [[0,6],[1,6],[2,1]]) {
+   for(const [index,count] of [[0,5],[1,5],[2,1]]) {
     await evaluate(`document.querySelectorAll('.committee-filters button')[${index}].click()`);await pause();
     assert.equal(await evaluate("document.querySelectorAll('.committee-card').length"),count);
     assert.equal(await evaluate("document.querySelectorAll('.committee-filters button[aria-expanded=true]').length"),1);
@@ -65,7 +65,7 @@ try {
    await evaluate("document.querySelectorAll('.committee-filters button')[1].click()");await pause();
    assert.equal(await evaluate("document.querySelectorAll('.committee-filters button[aria-expanded=true]').length"),1);
    assert.equal(await evaluate("document.querySelectorAll('.committee-details:not([hidden])').length"),0);
-   assert.equal(await evaluate("document.querySelectorAll('.committee-card').length"),6);
+   assert.equal(await evaluate("document.querySelectorAll('.committee-card').length"),5);
    await evaluate("document.querySelectorAll('.committee-filters button')[1].focus()");
    for(const [key,code,vk] of [['Enter','Enter',13],[' ','Space',32]]) {
     await call('Input.dispatchKeyEvent',{type:'keyDown',key,code,windowsVirtualKeyCode:vk,...(key==='Enter'?{text:'\r'}:{})});
@@ -73,7 +73,7 @@ try {
     assert.equal(await evaluate("document.querySelector('#committee-grid').hidden"),key==='Enter');
    }
    assert.equal(await evaluate("document.querySelector('.committee-registration').getAttribute('href')"),'/#packs');
-   console.log(`${width}px ${language}: 13 committees (6 FR/6 EN/1 AR), both disclosures, exclusive language/reset, keyboard/ARIA, loaded logos, uniform cards, ${width<=760?2:4} columns, no overflow, registration preserved.`);
+   console.log(`${width}px ${language}: 11 committees (5 FR/5 EN/1 AR), both disclosures, exclusive language/reset, keyboard/ARIA, loaded logos, uniform cards, ${width<=760?2:4} columns, no overflow, registration preserved.`);
   }
  }
 } finally {clearTimeout(watchdog);socket?.close();edge.kill();await new Promise(r=>main.httpServer.close(r));}

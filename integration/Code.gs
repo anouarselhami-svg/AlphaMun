@@ -1,7 +1,7 @@
 ﻿// AlphaMUN forms, version 8. Keep the existing spreadsheet and /exec deployment.
 const COMMITTEE_LANGUAGES = {
- 'UN WOMEN':'en',INTERPOL:'en',INTERSS:'en','MOOT COURT':'en','AU PSC':'en',UNOOSA:'en',
- CSNU:'fr',OMS:'fr',CIGIA:'fr',UE:'fr',UNICEF:'fr',ONUDC:'fr',MPS:'ar'
+ 'UN WOMEN':'en',UNHRC:'en',UNESCO:'en','MOOT COURT':'en',UNOOSA:'en',
+ DISEC:'fr',OMS:'fr',CSNU:'fr',UE:'fr',UNICEF:'fr',MPS:'ar'
 };
 const REGISTRATION_FIELDS = ['prenom','nom','age','email','telephone','contact_parent','ville','etablissement','niveau','comite_choix_1','comite_choix_2','comite_choix_3','participations_mun','experience_details','motivation','attentes','pack','logistique','confirmation_pack','consentement','code_conduite','exactitude'];
 const OPTIONAL_FIELDS = ['langue_comite','comite','motivation_comite','experience','hebergement','restrictions_alimentaires','besoins_particuliers','reglement'];

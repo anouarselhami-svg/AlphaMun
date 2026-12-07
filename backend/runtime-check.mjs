@@ -8,7 +8,7 @@ const mf=new Miniflare(convertV4MiniflareOptions({modules:true,scriptPath:'dist/
  accepted.set(key,body);deliveries++;return MFResponse.json({id:'mock-email'});
 }}));
 try {
- const data={...Object.fromEntries(registrationFields.map(f=>[f,'TEST'])),submission_id:crypto.randomUUID(),email:'test@example.com',age:'17',telephone:'+212600000000',contact_parent:'+212611111111',pack:'550',participations_mun:'0',comite_choix_1:'INTERPOL',comite_choix_2:'UE',comite_choix_3:'MPS',confirmation_pack:'on',consentement:'on',code_conduite:'on',exactitude:'on'};
+ const data={...Object.fromEntries(registrationFields.map(f=>[f,'TEST'])),submission_id:crypto.randomUUID(),email:'test@example.com',age:'17',telephone:'+212600000000',contact_parent:'+212611111111',pack:'550',participations_mun:'0',comite_choix_1:'UNHRC',comite_choix_2:'CSNU',comite_choix_3:'MPS',confirmation_pack:'on',consentement:'on',code_conduite:'on',exactitude:'on'};
  const post=answers=>mf.dispatchFetch('http://localhost/api/inscription',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8'},body:new URLSearchParams(answers)});
  assert.equal((await mf.dispatchFetch('http://localhost/health')).status,200);
  const first=await post(data);assert.equal(first.status,200);assert.equal((await first.json()).accepted,true);

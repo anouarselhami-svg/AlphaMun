@@ -63,9 +63,9 @@ try {
  await click('Suivant');assert.ok(await evaluate(`!!document.querySelector('#prenom-error')`));
  for(const [name,value] of Object.entries({prenom:'Local',nom:'Browser',email:'local@example.com',age:'17',telephone:'+212600000000',etablissement:'Local school',niveau:'Grade',ville:'City'}))await set(name,value);
  await click('Suivant');assert.ok(await evaluate(`!!document.querySelector('#contact_parent-error')`));await set('contact_parent','+212611111111');await click('Suivant');
- await set('comite_choix_1','INTERPOL');
- assert.ok(await evaluate(`document.querySelector('[name="comite_choix_2"] option[value="INTERPOL"]').disabled`));
- await set('comite_choix_2','UE');await set('comite_choix_3','MPS');await set('participations_mun','0');
+ await set('comite_choix_1','UNHRC');
+ assert.ok(await evaluate(`document.querySelector('[name="comite_choix_2"] option[value="UNHRC"]').disabled`));
+ await set('comite_choix_2','CSNU');await set('comite_choix_3','MPS');await set('participations_mun','0');
  await click('EN');assert.ok(await evaluate(`document.querySelector('[name="comite_choix_1"] option[value="MPS"]').textContent.includes('Moroccan dialect')`));await click('FR');
  await click('Précédent');assert.equal(await evaluate(`document.querySelector('[name="prenom"]').value`),'Local');await click('Suivant');await click('Suivant');
  assert.ok(await evaluate(`!!document.querySelector('[name="experience_details"]')`));

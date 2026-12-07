@@ -23,3 +23,9 @@ test('all answers from earlier steps and optional fields reach the Pages endpoin
  try {await submitRegistration(answers);} finally {globalThis.fetch=original;}
 });
 test('backend and frontend keep exactly the same fields, committees and rules',()=>{for(const key of ['registrationFields','registrationOptionalFields','registrationCommittees','contactFields'])assert.deepEqual(frontend[key],backend[key]);assert.equal(frontend.validateSubmission.toString(),backend.validateSubmission.toString());});
+test('edition committees match the PDF and exclude retired committee names',()=>{
+ assert.deepEqual(frontend.registrationCommittees.map(({name,language})=>[name,language]),[
+  ['UN WOMEN','en'],['UNHRC','en'],['UNESCO','en'],['MOOT COURT','en'],['UNOOSA','en'],
+  ['DISEC','fr'],['OMS','fr'],['CSNU','fr'],['UE','fr'],['UNICEF','fr'],['MPS','ar'],
+ ]);
+});

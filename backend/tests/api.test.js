@@ -4,7 +4,7 @@ import fs from 'node:fs/promises';
 import worker from '../src/index.js';
 import {emailPayload, sendEmail, fieldLabels} from '../src/email.js';
 import {validateSubmission, registrationFields} from '../src/validation.js';
-const data = {submission_id:'11111111-1111-4111-8111-111111111111', ...Object.fromEntries(registrationFields.map(f=>[f,'TEST'])), age:'17', email:'test@example.com', telephone:'+212600000000', contact_parent:'+212611111111', participations_mun:'0', pack:'550', comite_choix_1:'INTERPOL', comite_choix_2:'UE', comite_choix_3:'MPS', confirmation_pack:'on', consentement:'on', code_conduite:'on', exactitude:'on', hebergement:'oui', restrictions_alimentaires:'no nuts', besoins_particuliers:'none'};
+const data = {submission_id:'11111111-1111-4111-8111-111111111111', ...Object.fromEntries(registrationFields.map(f=>[f,'TEST'])), age:'17', email:'test@example.com', telephone:'+212600000000', contact_parent:'+212611111111', participations_mun:'0', pack:'550', comite_choix_1:'UNHRC', comite_choix_2:'CSNU', comite_choix_3:'MPS', confirmation_pack:'on', consentement:'on', code_conduite:'on', exactitude:'on', hebergement:'oui', restrictions_alimentaires:'no nuts', besoins_particuliers:'none'};
 const env = {RESEND_API_KEY:'fake', REGISTRATION_EMAIL_FROM:'test@example.com', REGISTRATION_EMAIL_TO:'alphamun@youthglobalclub.com', ALLOWED_ORIGINS:'https://inscription.youthglobalclub.com'};
 const request = (answers=data, options={}) => new Request('http://localhost/api/inscription', {method:'POST', body:new URLSearchParams(answers), ...options});
 test('health, CORS, preflight, methods, invalid body and missing configuration', async()=>{
@@ -21,7 +21,7 @@ test('health, CORS, preflight, methods, invalid body and missing configuration',
 });
 test('all original rules and tariffs',()=>{
   for(const pack of ['550','1550']) assert.equal(validateSubmission('registration',{...data,pack}),null);
-  for(const change of [{age:'0'},{age:'1.5'},{participations_mun:'-1'},{telephone:'123'},{contact_parent:''},{pack:'500'},{consentement:'false'},{comite_choix_2:'INTERPOL'},{comite_choix_1:'invalid'},{email:'bad'},{hebergement:'maybe'},{restrictions_alimentaires:''},{besoins_particuliers:''},{motivation:''},{nom:'x'.repeat(10001)}]) assert.ok(validateSubmission('registration',{...data,...change}));
+  for(const change of [{age:'0'},{age:'1.5'},{participations_mun:'-1'},{telephone:'123'},{contact_parent:''},{pack:'500'},{consentement:'false'},{comite_choix_2:'UNHRC'},{comite_choix_1:'invalid'},{comite_choix_1:'CIGIA'},{comite_choix_1:'INTERPOL'},{email:'bad'},{hebergement:'maybe'},{restrictions_alimentaires:''},{besoins_particuliers:''},{motivation:''},{nom:'x'.repeat(10001)}]) assert.ok(validateSubmission('registration',{...data,...change}));
 });
 test('complete readable email with optional answers, confirmations, prices, languages and Reply-To',()=>{
  for(const pack of ['550','1550']) {
